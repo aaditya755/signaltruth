@@ -1,0 +1,49 @@
+{
+  "_note": "PLACEHOLDER zones and layout. Not a real campus map. Replace names and shapes with your campus before the demo.",
+  "placeholder": true,
+  "viewBox": "0 0 800 500",
+  "zones": [
+    {
+      "id": "library",
+      "name": "Library",
+      "description": "Reading halls and study area (placeholder)",
+      "shape": "M60 60 H300 V200 H60 Z",
+      "label": [180, 130]
+    },
+    {
+      "id": "academic-block",
+      "name": "Academic block",
+      "description": "Lecture rooms and corridors (placeholder)",
+      "shape": "M340 60 H560 V230 H340 Z",
+      "label": [450, 145]
+    },
+    {
+      "id": "lab-block",
+      "name": "Lab block",
+      "description": "Computer and science labs (placeholder)",
+      "shape": "M600 60 H740 V260 H600 Z",
+      "label": [670, 160]
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "description": "Food court and seating (placeholder)",
+      "shape": "M60 240 H260 V420 H60 Z",
+      "label": [160, 330]
+    },
+    {
+      "id": "hostel-common",
+      "name": "Hostel common room",
+      "description": "Common room and lounge (placeholder)",
+      "shape": "M300 270 H520 V440 H300 Z",
+      "label": [410, 355]
+    },
+    {
+      "id": "sports-ground",
+      "name": "Sports ground",
+      "description": "Outdoor field and stands (placeholder)",
+      "shape": "M560 300 H740 V440 H560 Z",
+      "label": [650, 370]
+    }
+  ]
+}
