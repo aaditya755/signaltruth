@@ -74,6 +74,10 @@ def create_app(zones_path=ZONES_FILE, db_path=DB_FILE, limiter=None, tokens=None
     def index():
         return send_from_directory(app.static_folder, "index.html")
 
+    @app.get("/methodology")
+    def methodology_page():
+        return send_from_directory(app.static_folder, "methodology.html")
+
     @app.get("/api/zones")
     def api_zones():
         return jsonify(placeholder=zone_data.get("placeholder", False),

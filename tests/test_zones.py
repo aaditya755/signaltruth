@@ -35,3 +35,16 @@ def test_duplicate_zone_ids_are_rejected(tmp_path):
     path.write_text(json.dumps(bad), encoding="utf-8")
     with pytest.raises(ValueError, match="Duplicate"):
         load_zones(path)
+
+
+def test_methodology_page_loads(client):
+    res = client.get("/methodology")
+    assert res.status_code == 200 and b"How SignalTruth works" in res.data
+
+
+def test_methodology_api_publishes_the_real_constants(client):
+    import config
+    m = client.get("/api/methodology").get_json()
+    assert m["ranges"] == {k: list(v) for k, v in config.RANGES.items()}
+    assert m["outlier"]["min_n"] == config.OUTLIER_MIN_N
+    assert m["bins"]["download"]["edges"] == config.BINS["download"]["edges"]

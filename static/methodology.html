@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How SignalTruth works</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell doc">
+  <header class="head">
+    <div class="mark">
+      <h1>How SignalTruth works</h1>
+      <p>Every number on this page is read from the running server, so it cannot drift from the code.</p>
+    </div>
+    <a class="backlink" href="/">Back to the map</a>
+  </header>
+
+  <section class="band">
+    <h2>What is measured</h2>
+    <p id="measures"></p>
+    <p>Download, latency and jitter come from the built-in test. A reading can also be typed in by
+      hand from any speed test app; those are counted separately and labelled in each zone's panel.</p>
+  </section>
+
+  <section class="band">
+    <h2>What is stored, and what is not</h2>
+    <p><b>Stored:</b> the zone you chose, download and latency (upload and jitter when available),
+      network type, an optional device type, how the reading was made, what it was measured against,
+      which consent text you agreed to, and the time the server received it.</p>
+    <p><b>Not stored:</b> your IP address, device identifier, browser details, GPS location, name,
+      account, or any free text. There is no login and no cookie.</p>
+    <p id="consent" class="quiet"></p>
+  </section>
+
+  <section class="band">
+    <h2>Accepted ranges</h2>
+    <p>A reading outside these is refused by the server.</p>
+    <dl class="facts" id="ranges"></dl>
+  </section>
+
+  <section class="band">
+    <h2>How a zone's figure is worked out</h2>
+    <p>For the filters you have chosen, the zone's readings are gathered and the <b>median</b> is
+      taken, not the average, so one odd reading cannot move it far. The <b>typical range</b> is the
+      25th to 75th percentile: half of all readings fall inside it.</p>
+    <p id="consistency"></p>
+    <p id="outlier"></p>
+  </section>
+
+  <section class="band">
+    <h2>Confidence, and when we refuse to compare</h2>
+    <p>A colour on the map is a claim. We only make it when there are enough readings behind it.</p>
+    <dl class="facts" id="tiers"></dl>
+  </section>
+
+  <section class="band">
+    <h2>Colour thresholds</h2>
+    <dl class="facts" id="bins"></dl>
+  </section>
+
+  <section class="band">
+    <h2>Time of day</h2>
+    <p id="periods"></p>
+  </section>
+
+  <section class="band">
+    <h2>Keeping the data honest</h2>
+    <ul id="abuse"></ul>
+  </section>
+
+  <section class="band">
+    <h2>Limitations</h2>
+    <ul>
+      <li>Speeds are measured to the campus server, so they describe the local network link rather
+        than your provider's full internet speed.</li>
+      <li>Results vary by device, browser, how busy the network is, time of day, and building materials.</li>
+      <li>Readings are voluntary, so busy or popular zones may be over-represented.</li>
+      <li>These are patterns from past readings. They are not a guarantee of future performance.</li>
+      <li>Sample data, when switched on, is generated for testing and is never a measurement.</li>
+    </ul>
+  </section>
+
+  <footer class="foot"><a class="backlink" href="/">Back to the map</a></footer>
+</div>
+<script src="/static/methodology.js"></script>
+</body>
+</html>

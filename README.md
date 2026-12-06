@@ -1,7 +1,8 @@
 # SignalTruth (MVP in progress)
 
 Campus connectivity map built from voluntary readings tagged to broad zones.
-**Status: steps 1 to 5 of 7 done.** Zones are PLACEHOLDERS. The built-in speed test works; QR posters and the pre-demo data collection are still to come.
+**Status: the build is complete.** Zones and the campus layout are still PLACEHOLDERS, and no real
+readings have been collected yet. Those two are the remaining work and neither is code.
 
 ## Run it (Windows PowerShell, Python 3.14)
 
@@ -38,6 +39,17 @@ python seed_sample.py --clear  # removes them again
 
 Sample rows are hidden on the map unless you tick "Include sample data", which also shows a red banner.
 
+## Print the QR posters
+
+```powershell
+python app.py --lan            # note the address it prints, e.g. http://192.168.1.14:5000
+python make_posters.py --base http://192.168.1.14:5000
+```
+
+Open `posters\index.html` and print it: one A4 sheet per zone, each with a QR code that opens the app
+with that zone already chosen. Reprint them if the laptop's address changes. Single PNGs are in
+`posters\png\` if you want to put them in a slide.
+
 ## Test it
 
 ```powershell
@@ -53,6 +65,9 @@ Invoke-RestMethod http://127.0.0.1:5000/api/zones
 - `speedtest.py`: the endpoints the speed test measures against, and the one-shot test token.
 - `static/vendor/librespeed/`: the LibreSpeed engine (LGPL-3.0), unchanged. See its README.txt.
 - `seed_sample.py`: labelled sample data for trying the map.
+- `make_posters.py`: printable QR posters, one per zone.
+- `static/methodology.html` and `.js`: the "How SignalTruth works" page at `/methodology`, filled
+  from `/api/methodology` so it always matches the code.
 
 ## What the speed test measures
 
@@ -63,5 +78,12 @@ the server issued and actually served data for, which stops results being posted
 - `data/zones.json`: zone ids, names, SVG shapes and label positions (placeholder).
 - `static/`: page, styles and the script that draws the SVG map.
 - `tests/`: pytest tests.
+
+## What is left
+
+1. Replace the placeholder zones in `data/zones.json` with real campus zones: ids, names and SVG
+   path shapes drawn over your own layout.
+2. Collect real readings. Walk each zone at a few times of day, aiming for 15 or more per zone, so
+   the map is coloured rather than hatched. Until then the confidence tiers will correctly hold back.
 
 Plan: see the "SignalTruth: MVP ideation and build plan" doc.
